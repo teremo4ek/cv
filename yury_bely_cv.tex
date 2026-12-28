@@ -79,10 +79,19 @@ Applied LLM tools for automation and development workflows.
 % %%EXPERIENCE_BEGIN%%
 \heading{Work Experience}
 
+\roleentry{Independent Software Project | \href{https://github.com/teremo4ek/detally}{Detally}}{Rust Software Engineer | AI-assisted Development}{May 2026 -- Oct 2026}
+\begin{itemize}
+    \item Architected and shipped Detally, a personal finance platform in Rust (Axum, Tokio, SQLx, SQLite) with a REST API, web UI, and interactive CLI supporting CSV import, receipt parsing (PDF, HTML, OCR), spending analytics, and USD currency conversion.
+    \item Led an AI-assisted software development workflow (spec-driven development, TDD) using Claude Code: authored technical design specs and implementation plans, directed AI coding agents to implement tests first, and conducted code review before merging.
+    \item Enforced quality gates for AI-generated code via test automation, integration testing, and static analysis: maintained 315 automated tests (253 unit, 62 integration, including 22 end-to-end CLI binary tests) with mandatory cargo test and cargo clippy checks per task.
+    \item Configured AI agent governance and guardrails for Claude Code, including least-privilege permissions, execution hooks, and repository instructions (CLAUDE.md) codifying architecture and coding standards.
+    \item Engineered fixed-point monetary arithmetic using rust\_decimal (eliminating floating-point precision drift), a decoupled OCR adapter (Swift, macOS Vision) behind a process-level contract, and receipt reconciliation validating line items against totals.
+\end{itemize}
+
 \roleentry{ScienceSoft | IT software development}{Rust Developer}{Mar 2024 -- Sep 2025}
 \begin{itemize}
     \item Delivered cross-platform desktop applications (Rust/Tauri core, Vue.js UI) for Windows, macOS, and Linux, owning architecture and technical decisions in a team of 3.
-    \item Built backend services and REST APIs with Axum on the tokio async runtime (async/await, non-blocking I/O).
+    \item Designed asynchronous backend services and REST APIs using Rust, Axum and Tokio, implementing non-blocking I/O and modular service architecture.
     \item Implemented data access with SQLx and Diesel, Serde-based serialization for IPC, and Regex-driven parsing of structured inputs.
     \item Reduced startup time by 2x and memory footprint by 10\% vs Electron-based alternatives through CPU and memory profiling.
 \end{itemize}
@@ -168,18 +177,20 @@ Applied LLM tools for automation and development workflows.
 \noindent\small\textbf{Languages:} English (B2) | German (A1)
 % %%EDUCATION_END%%
 
+\newpage
+
 % ── Skills ──────────────────────────────────────────────
 % %%SKILLS_BEGIN%%
 \heading{Technical Skills}
 
 \noindent
-\textbf{Core Expertise:} Cross-platform architecture, concurrent and multithreaded programming, design patterns (SOLID, GoF), REST API integration, performance profiling and optimization\\[2pt]
-\textbf{Languages:} C++, Rust, Python, C, C\#, PL/SQL, SQL, Swift, JavaScript/TypeScript\\[2pt]
-\textbf{Frameworks and Libraries:} Qt, QML, STL, BOOST, OpenSSL, Tauri, tokio, Axum, Serde, SQLx, Diesel, Djinni, OpenCV, WebRTC, GStreamer, Xamarin.Forms, Flex/Bison, OpenGL\\[2pt]
+\textbf{Programming Languages:} Rust, C++, Python, C, C\#, SQL, PL/SQL, Swift, JavaScript/TypeScript\\[2pt]
+\textbf{Systems \& Backend Engineering:} Cross-platform Architecture, Concurrent and Multithreaded Programming, Asynchronous Programming, REST APIs, Networking, IPC, Design Patterns (SOLID, GoF), Performance Profiling and Optimization\\[2pt]
+\textbf{Frameworks \& Libraries:} Qt, QML, STL, Boost, OpenSSL, Tauri, Tokio, Axum, Serde, SQLx, Diesel, Djinni, OpenCV, WebRTC, GStreamer, Xamarin.Forms, Flex/Bison, OpenGL\\[2pt]
 \textbf{Databases:} SQLite, PostgreSQL, Oracle\\[2pt]
-\textbf{Platforms:} Windows, Linux, macOS, Android, iOS\\[2pt]
-\textbf{Tools:} Git, Docker, CMake, CI/CD, Visual Studio, Xcode, Qt Creator\\[2pt]
-\textbf{AI/ML:} Claude Code, GitHub Copilot, ChatGPT, local LLMs (Ollama), LLM API integration, prompt engineering, AI-assisted development
+\textbf{AI Engineering \& Development Tools:} Claude Code, GitHub Copilot, ChatGPT, Ollama, LLM API Integration, Prompt Engineering, AI-assisted Development, Spec-driven Development, AI Agent Workflows\\[2pt]
+\textbf{Infrastructure \& Tooling:} Git, Docker, CMake, CI/CD, Automated Testing, TDD, Static Analysis, Visual Studio, Xcode, Qt Creator\\[2pt]
+\textbf{Platforms:} Windows, Linux, macOS, Android, iOS
 % %%SKILLS_END%%
 
 \end{document}

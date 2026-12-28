@@ -12,7 +12,7 @@ LaTeX résumé with LLM-based tailoring. Setup, prerequisites, and commands (`bu
 
 - A push to `main` publishes the PDF publicly on GitHub Pages (`.github/workflows/build.yml`; PRs only compile it). Keep the file submittable at all times.
 - Never invent skills, experience, or metrics; write only what the candidate confirms.
-- At most 2 pages, ATS-friendly; the rules are in `resume-requirements.md`. The PDF is currently exactly 2 pages, so additions need matching cuts.
+- ATS-friendly; the rules are in `resume-requirements.md`, except its page limit: there is no maximum page count.
 - Escape `#` and `%` (`C\#`, `10\%`): a bare `%` silently drops the rest of its line.
 - Section tags `% %%NAME_BEGIN%%` / `% %%NAME_END%%` must be alone on their line; any text after them hides them from the parser. SUMMARY and SKILLS are required, EXPERIENCE is optional, HEADER and EDUCATION are unused.
 - Skills lines are parsed by shape: `\textbf{Category:} item, item\\[2pt]`. The 7 category names are hardcoded in `tailor/prompts.py`, so renaming or adding a category means updating `prompts.py` too.
