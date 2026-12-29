@@ -15,6 +15,7 @@ from .latex_utils import (
     extract_sections,
     parse_known_skills,
     replace_sections,
+    split_skill_items,
 )
 from .prompts import SYSTEM_PROMPT, build_user_message
 
@@ -55,8 +56,13 @@ def _parse_llm_response(raw: str) -> dict:
     json_match = re.search(r"\{[\s\S]*\}", raw)
     if not json_match:
         raise ValueError(f"LLM response does not contain JSON:\n{raw}")
+    body = json_match.group()
+    # LaTeX written with single backslashes ("\&", "\textbf", "\noindent") is
+    # invalid JSON, or decodes into control characters. Double them.
+    body = re.sub(r"(?<!\\)\\(?![\\\"/bfnrtu])", r"\\\\", body)
+    body = re.sub(r"(?<!\\)\\(?=(?:noindent|textbf|color|small|text)\b)", r"\\\\", body)
     try:
-        return json.loads(json_match.group())
+        return json.loads(body)
     except json.JSONDecodeError as e:
         raise ValueError(f"Failed to parse LLM JSON response: {e}") from e
 
@@ -71,16 +77,16 @@ def _validate_skills(new_skills: str, known_skills: set[str]) -> None:
         content = line[colon_pos + 1:].strip()
         if content.startswith(":"):
             content = content[1:].strip()
-        for token in content.split(","):
-            cleaned = token.strip().rstrip("\\[2pt]").strip()
-            if not cleaned:
-                continue
+        for cleaned in split_skill_items(content):
             if cleaned.lower() not in known_skills:
                 logger.warning("Potentially fabricated skill: %s", cleaned)
 
 
 def _fix_latex(text: str) -> str:
     """Fix common LLM LaTeX formatting errors."""
+    # Fix a line break the model under-escaped: one backslash before a newline
+    # (LaTeX would read it as a space and merge the lines) -> \\ + newline
+    text = re.sub(r"(?<!\\)\\[ \t]*(?=\r?\n)", r"\\\\", text)
     # Fix "\ " (backslash-space) used as line break -> \\ + newline
     text = re.sub(r"\\ (?=[A-Za-z])", r"\\\\\n", text)
     # Fix single backslash before uppercase words (e.g. \Designed -> \\ + newline)

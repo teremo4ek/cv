@@ -59,6 +59,28 @@ def extract_experience(lines: list[str]) -> str:
     return "".join(lines[start + 1 : end])
 
 
+_LINE_END = re.compile(r"\s*\\\\\[2pt\]\s*$")
+
+
+def split_skill_items(content: str) -> list[str]:
+    """Split the item part of one skills line into clean items.
+
+    "Rust, C++, C\\#\\\\[2pt]" -> ["Rust", "C++", "C\\#"]. A comma inside
+    parentheses does not separate items, as in "Design Patterns (SOLID, GoF)".
+    """
+    items, depth, start = [], 0, 0
+    for i, ch in enumerate(content):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(depth - 1, 0)
+        elif ch == "," and depth == 0:
+            items.append(content[start:i])
+            start = i + 1
+    items.append(content[start:])
+    return [item for item in (_LINE_END.sub("", piece).strip() for piece in items) if item]
+
+
 def parse_known_skills(skills_text: str) -> set[str]:
     """Parse original skills section into a set of lowercase skill tokens."""
     tokens = set()
@@ -71,10 +93,7 @@ def parse_known_skills(skills_text: str) -> set[str]:
         content = line[colon_pos + 1:].strip()
         if content.startswith(":"):
             content = content[1:].strip()
-        for token in content.split(","):
-            cleaned = token.strip().rstrip("\\[2pt]").strip()
-            if cleaned:
-                tokens.add(cleaned.lower())
+        tokens.update(item.lower() for item in split_skill_items(content))
     return tokens
 
 
